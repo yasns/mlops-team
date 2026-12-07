@@ -61,7 +61,7 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | NFR-10 | Trivy CI job, --severity CRITICAL --exit-code 1 | docs/trivy.json | TBD |
 | NFR-11 | kubectl exec deploy/inference -- id | k8s/api.yaml, docker/Dockerfile | uid=1000 |
 | NFR-12 | git log -p \| grep -i secret; README §8 | kubectl get secret -n mlops-team | 0 |
-| NFR-13 | PrometheusRule; alert'o suveikimas simuliuojant | docs/grafana-dashboard.json, k8s/alerts.yaml, screenshot | TBD |
+| NFR-13 | k8s/monitoring/alerts.yaml; scale --replicas=0 | docs/img/alert-firing.png, dashboard TBD | FIRING po 1 min 47 s |
 | NFR-14 | Evidently po off-topic užklausų | docs/drift-report.html | TBD |
 | NFR-15 | tests/test_serve.py::test_predict_writes_json_log_line, ::test_health_is_not_logged | kubectl -n mlops-team logs deploy/inference | 100 % |
 
