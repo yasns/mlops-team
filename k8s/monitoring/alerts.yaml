@@ -23,7 +23,7 @@ spec:
 
         - alert: InferenceHighErrorRate
           expr: |
-            sum(rate(banking77_api_requests_total{path="/predict",status=~"5.."}[2m]))
+            (sum(rate(banking77_api_requests_total{path="/predict",status=~"5.."}[2m])) or vector(0))
               / sum(rate(banking77_api_requests_total{path="/predict"}[2m])) > 0.05
           for: 1m
           labels:
