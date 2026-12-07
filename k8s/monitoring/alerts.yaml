@@ -1,0 +1,42 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: inference-alerts
+  namespace: mlops-team
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: inference
+      rules:
+        - alert: InferenceHighLatencyP95
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (rate(banking77_api_request_duration_seconds_bucket{path="/predict"}[2m]))
+            ) > 0.2
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "/predict p95 above 200 ms (NFR-03) for 1 min"
+            runbook: "docs/runbook.md#high-latency"
+
+        - alert: InferenceHighErrorRate
+          expr: |
+            sum(rate(banking77_api_requests_total{path="/predict",status=~"5.."}[2m]))
+              / sum(rate(banking77_api_requests_total{path="/predict"}[2m])) > 0.05
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "More than 5 % of /predict requests return 5xx"
+            runbook: "docs/runbook.md#error-rate"
+
+        - alert: InferenceNoReadyPods
+          expr: kube_deployment_status_replicas_available{namespace="mlops-team",deployment="inference"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "No ready inference pods"
+            runbook: "docs/runbook.md#pod-down"
