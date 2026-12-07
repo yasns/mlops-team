@@ -5,7 +5,7 @@ stages:
     deps:
     - path: data/raw/data.parquet
       hash: md5
-      md5: 1c19136f38892339140e0d393c211d9d
+      md5: 7068e87f3ee605e69bdb5656acb3feaa
       size: 374950
     - path: src/prepare.py
       hash: md5
@@ -44,11 +44,11 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: d42326d8bbb05195605fb69ebd93c534
+      md5: 1eda85a676206e9f8601fb14b04570dc
       size: 15121249
     - path: models/run_id.txt
       hash: md5
-      md5: 4abb0e120d306c6d62e45836e812ba8f
+      md5: a1549c19b30199e4d64792720119b65d
       size: 33
   evaluate:
     cmd: python src/evaluate.py
@@ -59,7 +59,7 @@ stages:
       size: 236827
     - path: models/model.pkl
       hash: md5
-      md5: d42326d8bbb05195605fb69ebd93c534
+      md5: 1eda85a676206e9f8601fb14b04570dc
       size: 15121249
     - path: src/evaluate.py
       hash: md5
