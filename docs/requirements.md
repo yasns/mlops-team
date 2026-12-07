@@ -1,6 +1,6 @@
 # Projekto reikalavimai
 
-Versija: 1.2
+Versija: 1.3
 Data: 2026-12-07
 Autoriai: Saule Gylyte (@lumiflarez), Matas Jasiūnas (@yasns) 
 
@@ -55,7 +55,7 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | NFR-04 | scripts/loadtest.py http://localhost:8005 200 10 | docs/load-test.json (throughput_rps) | 232.9 |
 | NFR-05 | scripts/loadtest.py baigiasi be klaidos | docs/load-test.json | 0 klaidų |
 | NFR-06 | time (promote.py rollback + rollout restart + rollout status) | docs/rollback.md (/health prieš / po) | 27s |
-| NFR-07 | loadtest.py + kubectl get hpa -w | docs/hpa.md + screenshot | TBD |
+| NFR-07 | k8s/hpa.yaml; loadtest.py 20000 20 + kubectl get hpa -w | docs/img/hpa-scale.png, docs/img/hpa-grafana.png | 2 → 3 → 4 per ~1 min |
 | NFR-08 | python reproduce.py 16f71a9b19284753966ecbf32168cf5b | MLflow run dbac81b8 su tag reproduces=16f71a9b19284753966ecbf32168cf5b | Δaccuracy = 0.0000, 43 s |
 | NFR-09 | MLflow run Tags skiltis | MLflow UI | 100 % |
 | NFR-10 | Trivy CI job, --severity CRITICAL --exit-code 1 | docs/trivy.json | TBD |
@@ -73,3 +73,4 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | 1.0 | 2026-11-16 | Saule | Stakeholder'iai, FR-01–05, NFR-01–14, atsekamumo matrica |
 | 1.1 | 2026-11-21 | Saule | NFR-15, išmatuoti NFR-03–06, NFR-08 |
 | 1.2 | 2026-12-07 | Saule | NFR-13 išmatuotas (alert'ai, dashboard) |
+| 1.3 | 2026-12-07 | Saule | NFR-07 išmatuotas (HPA) |
