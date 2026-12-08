@@ -1,0 +1,9 @@
+{
+  "baseline_rows": 500,
+  "current_rows": 125,
+  "drifted_columns": 4,
+  "drifted_share": 1.0,
+  "drift_detected": true,
+  "mean_confidence_baseline": 0.728,
+  "mean_confidence_current": 0.11
+}
