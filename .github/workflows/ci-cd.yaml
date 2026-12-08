@@ -84,6 +84,20 @@ jobs:
           push: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      - name: Trivy report (JSON)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ env.TAG }}
+          format: json
+          output: docs/trivy.json
+          severity: HIGH,CRITICAL
+      - name: Trivy gate (0 CRITICAL)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ env.TAG }}
+          severity: CRITICAL
+          exit-code: "1"
+          ignore-unfixed: true
       - uses: actions/download-artifact@v8
         with:
           name: pipeline
@@ -92,7 +106,7 @@ jobs:
           sed -i "s|image: ghcr.io/yasns/[^ ]*|image: $IMAGE:$TAG|" k8s/api.yaml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add k8s dvc.lock metrics.json models/run_id.txt
+          git add k8s dvc.lock metrics.json models/run_id.txt docs/trivy.json
           git diff --cached --quiet || git commit -m "deploy $TAG"
           git push
 
