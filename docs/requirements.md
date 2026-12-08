@@ -1,6 +1,6 @@
 # Projekto reikalavimai
 
-Versija: 1.4
+Versija: 1.5
 Data: 2026-12-08
 Autoriai: Saule Gylyte (@lumiflarez), Matas Jasiūnas (@yasns) 
 
@@ -44,6 +44,7 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | NFR-13 | Stebėsena | Vėlinimas, klaidos, pralaidumas matomi Grafana dashboard'e; ≥ 2 alert'ai | alert firing ≤ 2 min nuo sąlygos |
 | NFR-14 | Dreifas | Įvesties / prognozių dreifas aptinkamas Evidently ataskaita | simuliuotas dreifas aptiktas |
 | NFR-15 | Stebėsena | Kiekviena /predict užklausa palieka struktūrinį JSON log įrašą (request_id, status, latency, intent, confidence, model_version) | 100 % /predict užklausų; /health ir /metrics nelog'uojami |
+| NFR-16 | Saugumas | Vidiniai servisai izoliuoti: MLflow pasiekiamas tik iš inference | pašalinis pod'as nepasiekia MLflow |
 
 ## 5. Atsekamumo matrica
 
@@ -64,6 +65,8 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | NFR-13 | k8s/monitoring/alerts.yaml; scale --replicas=0 | docs/grafana-dashboard.json, docs/img/grafana-dashboard.png, docs/img/alert-firing.png | FIRING po 1 min 47 s; 4 panelės |
 | NFR-14 | Evidently po off-topic užklausų | docs/drift-report.html | TBD |
 | NFR-15 | tests/test_serve.py::test_predict_writes_json_log_line, ::test_health_is_not_logged | kubectl -n mlops-team logs deploy/inference | 100 % |
+| NFR-16 | k8s/networkpolicy.yaml; wget iš attacker pod'o | docs/networkpolicy.md | attacker: timed out; inference: OK |
+
 
 ## 6. Keitimo istorija
 
@@ -75,3 +78,4 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | 1.2 | 2026-12-07 | Saule | NFR-13 išmatuotas (alert'ai, dashboard) |
 | 1.3 | 2026-12-07 | Saule | NFR-07 išmatuotas (HPA) |
 | 1.4 | 2026-12-08 | Saule | NFR-02 išmatuotas (raudonas vartas) |
+| 1.5 | 2026-12-08 | Saule | NFR-16 (NetworkPolicy) |
