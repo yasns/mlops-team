@@ -1,7 +1,7 @@
 # Projekto reikalavimai
 
-Versija: 1.3
-Data: 2026-12-07
+Versija: 1.4
+Data: 2026-12-08
 Autoriai: Saule Gylyte (@lumiflarez), Matas Jasiūnas (@yasns) 
 
 ## 1. Problemos aprašymas
@@ -50,7 +50,7 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | NFR | Testas / matavimas | Įrodymas | Išmatuota |
 |---|---|---|---|
 | NFR-01 | src/evaluate.py → metrics.json | metrics.json, MLflow run | 0.8928 (commit 973b953) |
-| NFR-02 | src/gate.py CI; red run su C: 0.0001 | docs/gate-red.log, Actions screenshot | TBD |
+| NFR-02 | src/gate.py CI; red run su C: 0.0001 | docs/img/gate-red-log.png, docs/img/gate-red-run.png | accuracy 0.013 < 0.85, deploy neįvyko |
 | NFR-03 | scripts/loadtest.py http://localhost:8005 200 10 | docs/load-test.json (p95_ms) | 51.8 |
 | NFR-04 | scripts/loadtest.py http://localhost:8005 200 10 | docs/load-test.json (throughput_rps) | 232.9 |
 | NFR-05 | scripts/loadtest.py baigiasi be klaidos | docs/load-test.json | 0 klaidų |
@@ -74,3 +74,4 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | 1.1 | 2026-11-21 | Saule | NFR-15, išmatuoti NFR-03–06, NFR-08 |
 | 1.2 | 2026-12-07 | Saule | NFR-13 išmatuotas (alert'ai, dashboard) |
 | 1.3 | 2026-12-07 | Saule | NFR-07 išmatuotas (HPA) |
+| 1.4 | 2026-12-08 | Saule | NFR-02 išmatuotas (raudonas vartas) |
