@@ -85,14 +85,14 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Trivy report (JSON)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:${{ env.TAG }}
           format: json
           output: docs/trivy.json
           severity: HIGH,CRITICAL
       - name: Trivy gate (0 CRITICAL)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:${{ env.TAG }}
           severity: CRITICAL
