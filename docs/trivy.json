@@ -3,10 +3,10 @@
   "Trivy": {
     "Version": "0.70.0"
   },
-  "ReportID": "01a25716-ef76-7121-81f4-1142c1e828ac",
-  "CreatedAt": "2026-12-08T19:17:30.614076414Z",
+  "ReportID": "01a25781-72ac-7219-b725-49f404b5adc2",
+  "CreatedAt": "2026-12-08T21:13:51.020139389Z",
   "ArtifactID": "sha256:ff802732478744894fc76527f44cf42cb15f0bb5530a32054cc1610844eae0c9",
-  "ArtifactName": "ghcr.io/yasns/mlops-team:sha-498ed29",
+  "ArtifactName": "ghcr.io/yasns/mlops-team:sha-aa36407",
   "ArtifactType": "container_image",
   "Metadata": {
     "Size": 781328896,
@@ -29,12 +29,12 @@
       "sha256:1b0585ae93caf8e95149d5eb3eef3a444ac00494269818da8b383dc59a25d930"
     ],
     "RepoTags": [
-      "ghcr.io/yasns/mlops-team:sha-498ed29"
+      "ghcr.io/yasns/mlops-team:sha-aa36407"
     ],
     "RepoDigests": [
-      "ghcr.io/yasns/mlops-team@sha256:8a819f02a8ea1414530b3a566f02bfd13ca497655b1bf0cb1eecafbadd81d4b3"
+      "ghcr.io/yasns/mlops-team@sha256:02daac0f7a459a61881765e5446067b73d2dba62704ec007243df1b99f7fef3d"
     ],
-    "Reference": "ghcr.io/yasns/mlops-team:sha-498ed29",
+    "Reference": "ghcr.io/yasns/mlops-team:sha-aa36407",
     "ImageConfig": {
       "architecture": "amd64",
       "created": "2026-12-07T21:57:50.584431925Z",
@@ -254,7 +254,7 @@
   },
   "Results": [
     {
-      "Target": "ghcr.io/yasns/mlops-team:sha-498ed29 (debian 13.8)",
+      "Target": "ghcr.io/yasns/mlops-team:sha-aa36407 (debian 13.8)",
       "Class": "os-pkgs",
       "Type": "debian",
       "Packages": [
@@ -7897,7 +7897,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:bd3df0f91c492c92c8325773473b7a7b72c2309b12cd946b3c31914a6a7bbe9f",
+          "Fingerprint": "sha256:17a1ef23a46cf6a4558d8da47c23dde38b9d222d7673d870ed84dbf38f80b502",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -7992,7 +7992,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d722d3c235723343d6519e8b79362edca74bea5ecc012d27c895dddf6ad8e4be",
+          "Fingerprint": "sha256:3ba36b16fe651779215e89e3031d286dce9a2c2c29c1347665fd35486de3a014",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -8084,7 +8084,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:adb48398f880003c7b739e34a8c573f68b677b0b5670b1e17a073ea0a772b51e",
+          "Fingerprint": "sha256:2c8d173ef16d24c806557bc1fba6299b6aa836ff3782c25627dbef0acd479eee",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -8135,7 +8135,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:9c9c4f4f6ece62dc6b7bcdc2d7a74845b56547f2538f4813343fb197cd537fc8",
+          "Fingerprint": "sha256:cfcd25cf6dc4e4c939dbff41d7a9215bf4f468c18487bbba94834206a36ae6f7",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -8225,7 +8225,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:1e85d66b64ac1723c27a02dc55721e0535a3b1505f745fd40dfde64f7332e914",
+          "Fingerprint": "sha256:6347ef120235193435a3baef5c33a3eebec9653d50d577e72e305f77a4c57f28",
           "Title": "acl: Symlink traversal privilege escalation via libacl functions",
           "Description": "acl before version 2.4.0 contains a symlink traversal vulnerability in the libacl pathname-based functions acl_get_file(), acl_set_file(), acl_extended_file(), and acl_delete_def_file() that allows local attackers to escalate privileges by replacing any pathname component with a symbolic link. Attackers who control any component of a pathname processed by a privileged caller can redirect ACL read or write operations to arbitrary files or directories, enabling unauthorized manipulation of access control lists and local privilege escalation.",
           "Severity": "HIGH",
@@ -8304,7 +8304,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6a00dc39a6a4f118635955bd255fc0859547496eb653678d3f494a5c823c012c",
+          "Fingerprint": "sha256:967a6c349f7227dd4533cf3e1475a79e256a05b67d39695221728faba86d15fc",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -8399,7 +8399,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:78fdce214e1f672e8691b47326ce1b999c7e4c0797b4b6aa28733957c4fa747e",
+          "Fingerprint": "sha256:779f19f1824ef7da31908f1b07c63346d59e55574f05739d7f6030663792aae1",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -8491,7 +8491,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:1e66ec87320d03a7abaf1a2683d7a3583e3e8dfb56d1e1b723bf97b0c76ea8ab",
+          "Fingerprint": "sha256:03d74d2eda3a801e56a9c5a7852b660f2c67b548e73146e4cb24f876f76effc1",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -8542,7 +8542,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ad8afd55bbe29c0f49fc25008e878dc36c8036ddc4da7d9b317ddcf59be6c113",
+          "Fingerprint": "sha256:0524a14da08b238505955b96411781dd6e36588359be1b15572a34d48a4a3372",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -8632,7 +8632,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5cc211d6179b9387c2f0fafd1e746d9695709a425f80313272fb764f2281e2c6",
+          "Fingerprint": "sha256:161b189a35abad0cd6857260a0c12fe89d7d50ddd827e43ed2d5c0135c24a386",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -8727,7 +8727,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:dd4ddd4b86223c33c8be3b7ce6c11bbffa72703b350a54ee39c0d3decad6b94d",
+          "Fingerprint": "sha256:b4c8f0096fb2f9b8c320445891b300df22919c205a47c1a70df20347608f36a8",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -8819,7 +8819,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:3ca4175ada2954f24c153924b3c728f5051a5479110fc33a6a723bb43dc85ec5",
+          "Fingerprint": "sha256:59b558f91344d67481e046a4569cd0f2922c4b72a21bf8155d8774c1f7637d79",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -8870,7 +8870,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:8136d90ff98cce92ee431347a5518b09cc5d093bf2b1d7a0bec11a2b7a740230",
+          "Fingerprint": "sha256:88593600b315b001121743bac2c2fb858adde46db719d20dc8face69322e0d06",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -8960,7 +8960,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:96adff3ce546dbfe59145b7e7f0744ce3ab2635e5fbb11e42e91c98fc2c401e8",
+          "Fingerprint": "sha256:00a79c05c9d2d02200eaf104c0e87b9f4706158de27fe5b202d491a65839fd07",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -9055,7 +9055,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:93f521fcc6ef261f21ff6aa00da9237414c5483aafcb40b1e7c1427d8d808cac",
+          "Fingerprint": "sha256:7a843ca381688e364fe2cab672a8e7f0ed616d67c92e7d311cd6db9a4fac0007",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -9147,7 +9147,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e4d796c5c9d84837993059d1c6590342323b515af54bed6aca4a328e6a04f891",
+          "Fingerprint": "sha256:b37afa35bb3c791755d68fa945df38fa25154f787e5ffc35b51174d0b1d1a62c",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -9198,7 +9198,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:589b1befed34e1028bc26a0b0051a146c36837011542d860e03028374059a105",
+          "Fingerprint": "sha256:31efc80a148ec1789ac18f624b3ee332a12d448945c9ab65162d8ddaf0e82941",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -9289,7 +9289,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:908e96cda278f1d1216ef453bf303eeed190ec58179fc8fd95bfb78bf2dfeac8",
+          "Fingerprint": "sha256:cdbfae45f19fd248ed0d78ae90c7df55fcd656ff36ceb583d617312f0433cb5e",
           "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
           "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
           "Severity": "HIGH",
@@ -9371,7 +9371,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:61400fb4f40ef2398f9684af2247afdeaf664faeb0f56d3495b450105e55d0c8",
+          "Fingerprint": "sha256:a54343845f4f6d78ad26d668f096df2d78efbda6485e5cf6fd69c41a3a59cf8b",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -9466,7 +9466,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ec51f725f36b9e22b85bb05d06133c5e5f59f36e1944f6f9a8783a3a4fb480c4",
+          "Fingerprint": "sha256:5c463758664f3efa4c6e6003b61975ea9e1b7400db9e5b4fd37a408138f157f2",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -9558,7 +9558,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:818037435c6acac3fc83143aaa331f71520bbd0dcef8d6d0173197031d69daa6",
+          "Fingerprint": "sha256:2d66b716c0ddeec05aac34f416358573f90f3f493c6cdf8301b8074cb86575bc",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -9609,7 +9609,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:56ba5487073bbc831a96c8e6a2d711ea5f7f0961b15d8c73cc94c7b3859a5264",
+          "Fingerprint": "sha256:501eae95bf3eef3b99d406dce25bc1c4d1292ce3e0a866e32cc63a0de907e36e",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -9699,7 +9699,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:962e85517ce72afb5e7b25541cbee969e814a231c9fde7eca7481ed09c4cd498",
+          "Fingerprint": "sha256:97d5f45209ee1b72396a58d7e8a89d95aa18803292f335d4c1535e63bc9792ab",
           "Title": "sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5",
           "Description": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5MergeRowidLists() that undersizes the output buffer when merging detail=none prefix doclists. Attackers who can populate a detail=none FTS5 table with negative rowids and run a prefix MATCH query can write past the allocation, corrupting heap memory and crashing the process.",
           "Severity": "HIGH",
@@ -9799,7 +9799,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:84ce23d86f558552544fba9a4814ce68c2a1affe134408d97304c958825d7c2e",
+          "Fingerprint": "sha256:a6b8f35eaf8e812064df200a0eff7a237716e695b1b62b71cc171a0677f4b359",
           "Title": "sqlite: sqlite: Arbitrary code execution via corrupted FTS5 index",
           "Description": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5DoSecureDelete() that allows attackers to write past the leaf page buffer via crafted footer key offsets. Attackers can supply a database file with a corrupted FTS5 index that, when deleted from with secure-delete enabled, corrupts heap memory and crashes the application.",
           "Severity": "HIGH",
@@ -9898,7 +9898,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a0de025c7f70f33f20e07ffdd5e604a10fb61595eb35d9f6381b75d9f676b95f",
+          "Fingerprint": "sha256:c27a9b806eb7868fed2cdf2e56139acce20cef80abbabaaca8106d731a7fc4b2",
           "Title": "sqlite: sqlite: Arbitrary code execution via crafted session changesets",
           "Description": "SQLite before 3.54.0 built with the session extension contains a heap buffer overflow vulnerability in sqlite3changeset_apply() that allows attackers to corrupt heap memory by supplying crafted changesets. Attackers can repeat a table name in a second changeset block with a larger column count, causing sessionUpdateFind() to memset past the undersized aUpdateMask allocation.",
           "Severity": "HIGH",
@@ -9997,7 +9997,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a137c6474d0814f787b5bd077b95742f32b1d4333f1d46f095b31ea54f6f62b8",
+          "Fingerprint": "sha256:0f5116169f15c07854edee1760768017ddc912b555b7c6cc68263149d613205a",
           "Title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
           "Description": "systemd-homed contains a local privilege escalation bug via arbitrary system group addition to a local, logged in, homed-managed user",
           "Severity": "HIGH",
@@ -10048,7 +10048,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:16268221c56079cd6f8dd0cc0b9956fb8807de6cdda3aac50eeb337d07f369f6",
+          "Fingerprint": "sha256:9c3901eefe13f01df9dace388c01edb7a9fb76c33ba45485f4a9631a60d98b1a",
           "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
           "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
           "Severity": "HIGH",
@@ -10130,7 +10130,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:841a5330a366a1022476f36b513c0cbacd96bb530c7c80c59bffc3aa770a03df",
+          "Fingerprint": "sha256:676b2a88b074823383f067959e233cf02099a35a253730b494dbba79ac89d207",
           "Title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
           "Description": "systemd-homed contains a local privilege escalation bug via arbitrary system group addition to a local, logged in, homed-managed user",
           "Severity": "HIGH",
@@ -10180,7 +10180,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:677da1895b936ce40442f5eac384c63023195f851961272c604b630846ed7e95",
+          "Fingerprint": "sha256:6efd4e785900e04b89fd9447488dedc1abe0ca58b44b32dfd0fc2ee9a514049e",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -10275,7 +10275,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5f9e663098183c8906d0aa6684d283baac276b60f73c12de3f993d5a95e2c1e8",
+          "Fingerprint": "sha256:f1744efa507d06e2336fe765d65a4e3e27ab002b06e158575c95012e90094f7c",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -10367,7 +10367,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a35da3572d7fe52a6f436b22e6ec08edfd0a0c2152ceec1e200b553428204c92",
+          "Fingerprint": "sha256:d0a53d01fe256514e2857cf7190d49ce1a4800c63f0769a384353f0da6ec08cd",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -10418,7 +10418,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:2153c4606dd014c26f9791933245a1f225a18e946dc94ad3c20e3552aebac5a9",
+          "Fingerprint": "sha256:1d7e70bbf59282a85cb90330cfb1fead4e8d66698d3da5d4faf82f933aefd00f",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -10508,7 +10508,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:46619ba312fbc458d90d333b1a1ea566f173c582c1d73fed12a226bc64ea7c73",
+          "Fingerprint": "sha256:b2d7726d2ab682c46a58ab8855ded588341c92915b6888806e143777b6f64766",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -10603,7 +10603,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:34cdd3e2e7d4bb233ac258c901b1835def9687271bd6dc473a2f2e6e0d484717",
+          "Fingerprint": "sha256:ccbaace249cc5057d0dd619c874fd8f67f19d49c777d68b0a93d59bbf2507f61",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -10695,7 +10695,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:99f449a9de30e83e0e27ee0c755a0dcc39be3f7805e50aa3c30091a41cdf1f7d",
+          "Fingerprint": "sha256:3ef72b996d5dd8432216b6a72aee21dad980f416c4af2defc5dceab222ce7a5d",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -10746,7 +10746,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e991ebc2d93659463a2128b53ce245e1553a3fb9db192b1b5ce9bd2066da59d4",
+          "Fingerprint": "sha256:6c5c30acf1d77fac4a369e47a002ed26e13db63d39b35367c5e00be10c7fa901",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -10836,7 +10836,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:b75a7892c66270dcb80ddda94ca24cda8c73c4824bb29016090beede46d16e5b",
+          "Fingerprint": "sha256:cea5766f36e154ed5ce552606d333905eb54077724475cb92dd6966e5053bd0b",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -10931,7 +10931,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:21a5588f38d907d7dc8eff3b279b97a44e661440f09505262c995d067426f750",
+          "Fingerprint": "sha256:5458be582042fb35af9f7547c4369b2892a31aef1c99fb61ee3150204cbd1f35",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -11023,7 +11023,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:746d1825a79f3ea254beafd146d6d5d23343ef93d459ee6d20fa79cb8b60309e",
+          "Fingerprint": "sha256:35157f7748aeb3003153f75f68537ddc3b040eee15510ad47c97db7aad9bb69e",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -11074,7 +11074,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:9e16da0253ce8b0df9bcc41bcab03f3af079f691933bb3672eb5f2b82cdc1e88",
+          "Fingerprint": "sha256:58f97006fe341b96b3d33eaa42c11c4b9c222cb194d604be13396e570a36f08f",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -11165,7 +11165,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a5d269cae282271f4ee9d00546a52d8ac4e83bd1e9973e6c493876f52782fc93",
+          "Fingerprint": "sha256:e1aaf7d913b094210a9d4ac1c061f626b3bea6f873de04dd7cfa6b7ae663f202",
           "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
           "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
           "Severity": "HIGH",
@@ -11248,7 +11248,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:62283e1e3f28d13de2107d107bcdc79e8f83d30c301322d69c4ab061e3bc3bdd",
+          "Fingerprint": "sha256:ba3ae00b848431c2134126e7538a050bf04e34d6b1e8789dbf4c1b04e5d53bcd",
           "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
           "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
           "Severity": "HIGH",
@@ -11331,7 +11331,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5536cf6b7da9828acb076c13bb9ffdf36ffd5a5187138202c60467bb7359633c",
+          "Fingerprint": "sha256:d3a1fe6ff9cefdeaa8c4afbaa1f7b8247e38479287a2c541297661eeb4bfb9ab",
           "Title": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
           "Description": "Archive::Tar versions before 3.10 for Perl allow memory exhaustion via attacker controlled entry size field in tar header.\n\n_read_tar() reads each entry's payload with $handle-\u003eread($$data, $block), where $block is derived from the entry's 12-byte size field in the tar header with no upper bound on that value.\n\nA crafted header declaring a multi-gigabyte size causes Perl to allocate a scalar of that size.",
           "Severity": "HIGH",
@@ -11400,7 +11400,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:4e31bec9b260f2835a3e1f3d3825b615875e171af38d929f0b957608f65b3598",
+          "Fingerprint": "sha256:b29adc989e7751af8ca8c69edc834a338ba9fe891cfc73f5d43eb1ce6a627554",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -11495,7 +11495,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:036214da346e5453ea2a924366fd9e614703d5f08256b65b15a58daf43dd3889",
+          "Fingerprint": "sha256:7d9e5c7cfa9061cb4eb61c7102163ffe5fa3584ab82412b49e3112931021030e",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -11587,7 +11587,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:14dcfeb49c63507be8294d70fc8b7ec38ecaadab55b42cec9b5c865de0c55d86",
+          "Fingerprint": "sha256:c79ad5b447d7003b5e104848b5491bd378e31a557b523e854058f1007b6c5b32",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -11638,7 +11638,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:4c79dbd5feb9dd54478ac9952e3581c66d133b68a5c29d6a3f4480af91678d13",
+          "Fingerprint": "sha256:15031e8f7088327b2139f043e955f31c0619c76439f62832d0884c3044db8134",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
