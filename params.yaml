@@ -3,7 +3,7 @@ data:
   revision: 1846984189f2bc0ac51c6fc3a600fa9e1714e0c6
 train:
   ngram_max: 2 # TF-IDF uses word n-grams up to this length
-  C: 0.0001 # inverse regularization strength. smaller = simpler model
+  C: 10.0 # inverse regularization strength. smaller = simpler model
   max_iter: 1000
 gate: # minimum per metric in metrics.json
   accuracy: 0.85
