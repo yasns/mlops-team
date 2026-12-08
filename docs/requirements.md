@@ -1,6 +1,6 @@
 # Projekto reikalavimai
 
-Versija: 1.5
+Versija: 1.6
 Data: 2026-12-08
 Autoriai: Saule Gylyte (@lumiflarez), Matas Jasiūnas (@yasns) 
 
@@ -62,8 +62,8 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | NFR-10 | Trivy CI job (release), exit-code 1 ant CRITICAL | docs/trivy.json, Actions release job'as | 0 CRITICAL, 52 HIGH |
 | NFR-11 | kubectl exec deploy/inference -- id | k8s/api.yaml, docker/Dockerfile | uid=1000 |
 | NFR-12 | git log -p \| grep -i secret; README §8 | kubectl get secret -n mlops-team | 0 |
-| NFR-13 | k8s/monitoring/alerts.yaml; scale --replicas=0 | docs/grafana-dashboard.json, docs/img/grafana-dashboard.png, docs/img/alert-firing.png | FIRING po 1 min 47 s; 4 panelės |
-| NFR-14 | Evidently po off-topic užklausų | docs/drift-report.html | TBD |
+| NFR-13 | k8s/monitoring/alerts.yaml; scale --replicas=0 | docs/grafana-dashboard.json, docs/img/grafana-dashboard.png, docs/img/alert-firing.png | FIRING po 1 min 47 s; 4 alert'ai; 5 panelės |
+| NFR-14 | scripts/drift_report.py (Evidently), off-topic srautas | docs/drift-report.html, docs/drift-summary.json | 4/4 stulpeliai, confidence 0.73 → 0.11 |
 | NFR-15 | tests/test_serve.py::test_predict_writes_json_log_line, ::test_health_is_not_logged | kubectl -n mlops-team logs deploy/inference | 100 % |
 | NFR-16 | k8s/networkpolicy.yaml; wget iš attacker pod'o | docs/networkpolicy.md | attacker: timed out; inference: OK |
 
@@ -79,3 +79,4 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | 1.3 | 2026-12-07 | Saule | NFR-07 išmatuotas (HPA) |
 | 1.4 | 2026-12-08 | Saule | NFR-02 išmatuotas (raudonas vartas) |
 | 1.5 | 2026-12-08 | Saule | NFR-16 (NetworkPolicy) |
+| 1.6 | 2026-12-08 | Saule | NFR-14 išmatuotas (Evidently), confidence alert'as |

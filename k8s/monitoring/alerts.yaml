@@ -40,3 +40,14 @@ spec:
           annotations:
             summary: "No ready inference pods"
             runbook: "docs/runbook.md#pod-down"
+
+        - alert: InferenceLowConfidence
+          expr: |
+            sum(rate(banking77_prediction_confidence_sum[10m]))
+              / sum(rate(banking77_prediction_confidence_count[10m])) < 0.4
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Mean prediction confidence below 0.4 for 10 min - possible input drift"
+            runbook: "docs/runbook.md#drift"
