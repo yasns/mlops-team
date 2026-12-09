@@ -24,7 +24,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: ruff check src tests scripts
-      - run: pytest -q
+      - run: pytest -v
 
   train: # dvc repro against MLflow + quality gate
     needs: test
