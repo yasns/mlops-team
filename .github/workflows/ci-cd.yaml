@@ -22,9 +22,9 @@ jobs:
         with:
           python-version: "3.14"
           cache: pip
-      - run: pip install -r requirements.txt ruff pytest httpx
+      - run: pip install -r requirements.txt
       - run: ruff check src tests scripts
-      - run: pytest -q
+      - run: pytest -v
 
   train: # dvc repro against MLflow + quality gate
     needs: test
@@ -47,6 +47,8 @@ jobs:
       - id: repro
         run: |
           python src/fetch_data.py
+          dvc repro prepare
+          pytest -v tests/test_data.py
           dvc repro
           echo "run_id=$(cat models/run_id.txt)" >> "$GITHUB_OUTPUT"
       - name: quality gate
@@ -79,7 +81,7 @@ jobs:
         with:
           context: .
           file: docker/Dockerfile
-          platforms: linux/amd64,linux/arm64 # kind on Apple Silicon runs arm64 nodes
+          platforms: linux/amd64,linux/arm64
           tags: ${{ env.IMAGE }}:${{ env.TAG }}
           push: true
           cache-from: type=gha
@@ -112,7 +114,7 @@ jobs:
 
   deploy: # @champion -> new version, roll the API
     needs: [train, release]
-    runs-on: [self-hosted, "${{ needs.train.outputs.runner }}"] # same laptop as train: only its MLflow has the run
+    runs-on: [self-hosted, "${{ needs.train.outputs.runner }}"] # same runner as train, needs access to MLFlow
     steps:
       - uses: actions/checkout@v5
         with:
@@ -125,10 +127,11 @@ jobs:
       - run: python src/promote.py ${{ needs.train.outputs.run_id }}
       - run: |
           $KUBECTL apply -f k8s/api.yaml
-          $KUBECTL rollout restart deployment/inference # re-resolve @champion even if the image is unchanged
+          $KUBECTL rollout restart deployment/inference
           $KUBECTL rollout status deployment/inference --timeout=300s
-      - name: smoke test
+      - name: smoke + E2E test
         run: |
           nohup $KUBECTL port-forward svc/inference 8002:80 > /dev/null 2>&1 &
           sleep 3
           curl -fsS localhost:8002/health
+          E2E_URL=http://localhost:8002 pytest -v tests/test_e2e.py
