@@ -67,7 +67,7 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | NFR-14 | scripts/drift_report.py (Evidently), off-topic srautas | docs/drift-report.html, docs/drift-summary.json | 4/4 stulpeliai, confidence 0.73 → 0.11 |
 | NFR-15 | tests/test_serve.py::test_predict_writes_json_log_line, ::test_health_is_not_logged | kubectl -n mlops-team logs deploy/inference | 100 % |
 | NFR-16 | k8s/networkpolicy.yaml; wget iš attacker pod'o | docs/networkpolicy.md | attacker: timed out; inference: OK |
-| NFR-17 | tests/test_data.py prieš mokymą (CI train job'as) | [Actions run 48331657825](https://github.com/yasns/mlops-team/actions/runs/48331657825), train job'o log'as | 3/3 testai praėjo |
+| NFR-17 | tests/test_data.py dvc `train` etape prieš mokymą | [Actions run 48361235134](https://github.com/yasns/mlops-team/actions/runs/48361235134), train job'o log'as | 3/3 testai praėjo |
 
 
 ## 6. Keitimo istorija
