@@ -95,7 +95,7 @@ curl -s localhost:8005/health    # "version" turi sumažėti
 ```
 
 ### 10. CI/CD
-`.github/workflows/ci-cd.yaml`: testai -> `dvc repro` -> kokybės vartas (`src/gate.py`, slenkstis `params.yaml` `gate`) -> vaizdo build/push į GHCR -> `k8s/api.yaml` atnaujinimas -> `@champion` ir rollout. Vartui nepraėjus, deploy neįvyksta.
+`.github/workflows/ci-cd.yaml`: testai -> `dvc repro prepare` -> duomenų kontraktas (`tests/test_data.py`) -> `dvc repro` -> kokybės vartas (`src/gate.py`, slenkstis `params.yaml` `gate`) -> vaizdo build/push į GHCR + Trivy -> `k8s/api.yaml` atnaujinimas -> `@champion` ir rollout -> E2E `/predict` testas (`tests/test_e2e.py`). Nepraėjus kontraktui ar vartui, deploy neįvyksta.
 
 `train` ir `deploy` žingsniai vykdomi self-hosted runner'yje kompiuteryje, kuriame veikia klasteris (reikia `python3.14`, `kubectl`). Runner'is registruojamas repo nustatymuose: Settings -> Actions -> Runners.
 
@@ -107,7 +107,7 @@ dvc repro && scripts/deploy.sh
 ### 11. Testai
 ```bash
 pip install ruff pytest httpx
-ruff check src tests scripts && pytest -q
+ruff check src tests scripts && pytest -v
 ```
 
 ## Rezultatai
