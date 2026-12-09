@@ -47,6 +47,8 @@ jobs:
       - id: repro
         run: |
           python src/fetch_data.py
+          dvc repro prepare
+          pytest -v tests/test_data.py # data contract, before training
           dvc repro
           echo "run_id=$(cat models/run_id.txt)" >> "$GITHUB_OUTPUT"
       - name: quality gate
