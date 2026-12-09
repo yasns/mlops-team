@@ -45,6 +45,7 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | NFR-14 | Dreifas | Įvesties / prognozių dreifas aptinkamas Evidently ataskaita | simuliuotas dreifas aptiktas |
 | NFR-15 | Stebėsena | Kiekviena /predict užklausa palieka struktūrinį JSON log įrašą (request_id, status, latency, intent, confidence, model_version) | 100 % /predict užklausų; /health ir /metrics nelog'uojami |
 | NFR-16 | Saugumas | Vidiniai servisai izoliuoti: MLflow pasiekiamas tik iš inference | pašalinis pod'as nepasiekia MLflow |
+| NFR-17 | Duomenų kokybė | Prieš mokymą duomenys tikrinami pagal kontraktą, o jį pažeidus mokymas nevyksta | 100% mokymų atitinka kontraktą |
 
 ## 5. Atsekamumo matrica
 
@@ -66,6 +67,7 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | NFR-14 | scripts/drift_report.py (Evidently), off-topic srautas | docs/drift-report.html, docs/drift-summary.json | 4/4 stulpeliai, confidence 0.73 → 0.11 |
 | NFR-15 | tests/test_serve.py::test_predict_writes_json_log_line, ::test_health_is_not_logged | kubectl -n mlops-team logs deploy/inference | 100 % |
 | NFR-16 | k8s/networkpolicy.yaml; wget iš attacker pod'o | docs/networkpolicy.md | attacker: timed out; inference: OK |
+| NFR-17 | tests/test_data.py dvc `train` etape prieš mokymą | [Actions run 48361235134](https://github.com/yasns/mlops-team/actions/runs/48361235134), train job'o log'as | 3/3 testai praėjo |
 
 
 ## 6. Keitimo istorija
@@ -80,3 +82,4 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | 1.4 | 2026-12-08 | Saule | NFR-02 išmatuotas (raudonas vartas) |
 | 1.5 | 2026-12-08 | Saule | NFR-16 (NetworkPolicy) |
 | 1.6 | 2026-12-08 | Saule | NFR-14 išmatuotas (Evidently), confidence alert'as |
+| 1.7 | 2026-12-09 | Matas | NFR-17 (duomenų kontraktas) |
