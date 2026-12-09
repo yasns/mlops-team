@@ -60,7 +60,7 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | NFR-07 | k8s/hpa.yaml; loadtest.py 20000 20 + kubectl get hpa -w | docs/img/hpa-scale.png, docs/img/hpa-grafana.png | 2 → 3 → 4 per ~1 min |
 | NFR-08 | python reproduce.py 16f71a9b19284753966ecbf32168cf5b | MLflow run dbac81b8 su tag reproduces=16f71a9b19284753966ecbf32168cf5b | Δaccuracy = 0.0000, 43 s |
 | NFR-09 | MLflow run Tags skiltis | MLflow UI | 100 % |
-| NFR-10 | Trivy CI job (release), exit-code 1 ant CRITICAL | docs/trivy.json, Actions release job'as | 0 CRITICAL, 52 HIGH |
+| NFR-10 | Trivy CI job (release), exit-code 1 ant CRITICAL | docs/trivy.json, Actions release job'as | 0 CRITICAL, 48 HIGH |
 | NFR-11 | kubectl exec deploy/inference -- id | k8s/api.yaml, docker/Dockerfile | uid=1000 |
 | NFR-12 | git log -p \| grep -i secret; README §8 | kubectl get secret -n mlops-team | 0 |
 | NFR-13 | k8s/monitoring/alerts.yaml; scale --replicas=0 | docs/grafana-dashboard.json, docs/img/grafana-dashboard.png, docs/img/alert-firing.png | FIRING po 1 min 47 s; 4 alert'ai; 5 panelės |
