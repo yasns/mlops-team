@@ -8,8 +8,9 @@ stages:
       - data/processed/train.csv
       - data/processed/test.csv
   train:
-    cmd: python src/train.py
+    cmd: REQUIRE_DATA=1 pytest -v tests/test_data.py && python src/train.py
     deps:
+      - tests/test_data.py
       - src/train.py
       - data/processed/train.csv
       - data/processed/test.csv
