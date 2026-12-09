@@ -1,7 +1,7 @@
 # Projekto reikalavimai
 
-Versija: 1.6
-Data: 2026-12-08
+Versija: 1.7
+Data: 2026-12-09
 Autoriai: Saule Gylyte (@lumiflarez), Matas Jasiūnas (@yasns) 
 
 ## 1. Problemos aprašymas
@@ -62,7 +62,7 @@ Sistema priskiria banko klientų užklausas vienam iš 77 ketinimų (intents). D
 | NFR-09 | MLflow run Tags skiltis | MLflow UI | 100 % |
 | NFR-10 | Trivy CI job (release), exit-code 1 ant CRITICAL | docs/trivy.json, Actions release job'as | 0 CRITICAL, 48 HIGH |
 | NFR-11 | kubectl exec deploy/inference -- id | k8s/api.yaml, docker/Dockerfile | uid=1000 |
-| NFR-12 | git log -p \| grep -i secret; README §8 | kubectl get secret -n mlops-team | 0 |
+| NFR-12 | git log -p \| grep -i secret; README §6 | kubectl get secret -n mlops-team | 0 |
 | NFR-13 | k8s/monitoring/alerts.yaml; scale --replicas=0 | docs/grafana-dashboard.json, docs/img/grafana-dashboard.png, docs/img/alert-firing.png | FIRING po 1 min 47 s; 4 alert'ai; 5 panelės |
 | NFR-14 | scripts/drift_report.py (Evidently), off-topic srautas | docs/drift-report.html, docs/drift-summary.json | 4/4 stulpeliai, confidence 0.73 → 0.11 |
 | NFR-15 | tests/test_serve.py::test_predict_writes_json_log_line, ::test_health_is_not_logged | kubectl -n mlops-team logs deploy/inference | 100 % |
