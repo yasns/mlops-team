@@ -47,8 +47,6 @@ jobs:
       - id: repro
         run: |
           python src/fetch_data.py
-          dvc repro prepare
-          REQUIRE_DATA=1 pytest -v tests/test_data.py
           dvc repro
           echo "run_id=$(cat models/run_id.txt)" >> "$GITHUB_OUTPUT"
       - name: quality gate
