@@ -115,11 +115,14 @@ ruff check src tests scripts && pytest -v
 |-----|-----|
 | MLflow UI (run'ai, parametrai, metrikos, modeliai) | http://127.0.0.1:5005, eksperimentas `banking77`, be prisijungimo |
 | Modelio registras | MLflow UI, skiltis Models: `banking77@champion` |
-| Pipeline'o metrikos | `metrics.json`, `dvc metrics show` |
-| Vėlinimas, pralaidumas | `docs/load-test.json` (`python scripts/loadtest.py http://127.0.0.1:8005 200 10`) |
+| Pipeline'o metrikos | [metrics.json](metrics.json), `dvc metrics show` |
+| Vėlinimas, pralaidumas | [docs/load-test.json](docs/load-test.json) (`python scripts/loadtest.py http://127.0.0.1:8005 200 10`) |
 | CI/CD paleidimai | [GitHub Actions](https://github.com/yasns/mlops-team/actions) |
-| Docker vaizdas | `ghcr.io/yasns/mlops-team` |
-| Reikalavimai (FR, NFR, KPI) | `docs/requirements.md` |
+| Docker vaizdas | [ghcr.io/yasns/mlops-team](https://github.com/users/yasns/packages/container/package/mlops-team) |
+| Reikalavimai (FR, NFR, KPI) | [docs/requirements.md](docs/requirements.md) |
+| Architektūra | [docs/architecture.md](docs/architecture.md) |
+| Stebėsena, dreifas | [docs/monitoring.md](docs/monitoring.md), [docs/drift.md](docs/drift.md) |
+| Rollback, HPA, NetworkPolicy | [docs/rollback.md](docs/rollback.md), [docs/hpa.md](docs/hpa.md), [docs/networkpolicy.md](docs/networkpolicy.md) |
 
 ## Išjungimas
 Dėmesio: ištrina ir visus MLflow run'us (PVC).
