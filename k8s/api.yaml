@@ -19,7 +19,7 @@ spec:
         runAsUser: 1000
       containers:
         - name: api
-          image: ghcr.io/yasns/mlops-team:sha-aa36407 # bumped by CD
+          image: ghcr.io/yasns/mlops-team:sha-315cae9 # bumped by CD
           envFrom:
             - secretRef:
                 name: mlflow-credentials # MLFLOW_TRACKING_URI
