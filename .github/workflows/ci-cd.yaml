@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.14"
           cache: pip
-      - run: pip install -r requirements.txt ruff pytest httpx
+      - run: pip install -r requirements.txt
       - run: ruff check src tests scripts
       - run: pytest -q
 
