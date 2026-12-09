@@ -122,6 +122,7 @@ ruff check src tests scripts && pytest -v
 | Reikalavimai (FR, NFR, KPI) | [docs/requirements.md](docs/requirements.md) |
 | Architektūra | [docs/architecture.md](docs/architecture.md) |
 | Stebėsena, dreifas | [docs/monitoring.md](docs/monitoring.md), [docs/drift.md](docs/drift.md) |
+| Ką daryti suveikus alert'ui | [docs/runbook.md](docs/runbook.md) |
 | Rollback, HPA, NetworkPolicy | [docs/rollback.md](docs/rollback.md), [docs/hpa.md](docs/hpa.md), [docs/networkpolicy.md](docs/networkpolicy.md) |
 
 ## Išjungimas
