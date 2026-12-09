@@ -1,10 +1,14 @@
+import os
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
 DATA = Path(__file__).resolve().parents[1] / "data/processed"
-pytestmark = pytest.mark.skipif(not (DATA / "train.csv").exists(), reason="no data/processed (dvc repro prepare)")
+pytestmark = pytest.mark.skipif(
+    not (DATA / "train.csv").exists() and not os.environ.get("REQUIRE_DATA"),  # set in CI after prepare: missing data must fail
+    reason="no data/processed (dvc repro prepare)",
+)
 
 ROWS = {"train": 9993, "test": 3079}  # pinned banking77 revision after prepare.py de-duplication
 
