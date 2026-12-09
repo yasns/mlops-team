@@ -1,7 +1,7 @@
 ---
 title: "Banko klientų užklausų klasifikavimas"
 subtitle: "Mašininio mokymo operacijų sistemų kursas, Vilniaus universitetas"
-author: "Saulė Gylytė, Matas Jasiūnas"
+author: "Komanda \"Valanda\": Saulė Gylytė, Matas Jasiūnas"
 date: "2026-12-09"
 margin:
   x: 2cm
@@ -23,7 +23,7 @@ Siekėme viso modelio kelio į gamybą – nuo duomenų iki stebėsenos ir aišk
 
 ### Duomenys ir modelis
 
-- **Duomenys:** [PolyAI/banking77](https://huggingface.co/datasets/PolyAI/banking77), fiksuota revizija `1846984`, CC BY 4.0. Išmetėme dublikatus ir mokymo užklausas, kurios pasikartoja test aibėje, – liko 9 993 mokymo ir 3 079 test užklausos.
+- **Duomenys:** BANKING77 [1], [2], fiksuota revizija `1846984`, CC BY 4.0. Išmetėme dublikatus ir mokymo užklausas, kurios pasikartoja test aibėje, – liko 9 993 mokymo ir 3 079 test užklausos.
 - **Modelis:** TF-IDF (1–2-gramos) + LogisticRegression (`C=10`). Jis apsimoko per kelias sekundes ant CPU, todėl galime jį permokyti po kiekvieno push'o ir tiksliai atkurti bet kurį run'ą. Reikalaujamą tikslumą (≥ 0.85) jis viršija, tad transformerio neprireikė.
 
 ### Pipeline'as ir registras
@@ -123,6 +123,11 @@ Kitos spragos:
 
 ```{=typst}
 #page(flipped: true)[
+  == Šaltiniai
+
+  + I. Casanueva, T. Temčinas, D. Gerz, M. Henderson, I. Vulić. _Efficient Intent Detection with Dual Sentence Encoders._ arXiv:2003.04807, 2020. #link("https://arxiv.org/pdf/2003.04807")
+  + PolyAI/banking77, Hugging Face. #link("https://huggingface.co/datasets/PolyAI/banking77")
+
   == 1 priedas. Architektūros diagrama
 
   #figure(image("img/architecture.png", width: 100%), caption: [Sistemos architektūra])
