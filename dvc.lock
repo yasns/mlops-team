@@ -21,7 +21,7 @@ stages:
       md5: 6b41aeb955f0e69c7072b757e4be054c
       size: 828408
   train:
-    cmd: python src/train.py
+    cmd: REQUIRE_DATA=1 pytest -v tests/test_data.py && python src/train.py
     deps:
     - path: data/processed/test.csv
       hash: md5
@@ -35,6 +35,10 @@ stages:
       hash: md5
       md5: 96fbfc89a20bdfd24423014a16209902
       size: 4089
+    - path: tests/test_data.py
+      hash: md5
+      md5: b41c2f646cd107b10c1208a733e00698
+      size: 1076
     params:
       params.yaml:
         train:
@@ -44,11 +48,11 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 020565d595da7a7a301c582653e48cfc
+      md5: 2b662e7cbe50f0dbcefa9ba858639e87
       size: 15121249
     - path: models/run_id.txt
       hash: md5
-      md5: b0cbe423405353a8160458c3659e43fc
+      md5: 339e494400cdf7bc2c30fbc2576344f6
       size: 33
   evaluate:
     cmd: python src/evaluate.py
@@ -59,7 +63,7 @@ stages:
       size: 236827
     - path: models/model.pkl
       hash: md5
-      md5: 020565d595da7a7a301c582653e48cfc
+      md5: 2b662e7cbe50f0dbcefa9ba858639e87
       size: 15121249
     - path: src/evaluate.py
       hash: md5
