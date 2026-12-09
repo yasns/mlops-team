@@ -75,7 +75,7 @@ Port-forward nutrūksta kaskart, kai pod'ai perkraunami (restart, rollback). Tad
 - Nuskalinta iki 0 – `kubectl -n mlops-team scale deploy/inference --replicas=2`.
 - MLflow nukritęs – `kubectl -n mlops-team rollout restart deploy/mlflow`. Kai MLflow pakyla, inference pod'ai atsigauna patys per kitą perkrovimą. Arba jei norite perkrauti dabar – `kubectl -n mlops-team rollout restart deploy/inference`.
 - Blogas vaizdas – [vaizdo rollback](#image-rollback).
-- Trūksta Secret'o – sukuriame iš naujo (README, 8 žingsnis).
+- Trūksta Secret'o – sukuriame iš naujo ([README, Prognozių API](../README.md#6-prognozių-api)).
 
 **Jei nepadeda.** Per 5 min pod'ai netapo ready – atkuriame deployment'ą iš Git (tai atšaukia ir rankinį vaizdo rollback) ir paleidžiame iš naujo:
 
