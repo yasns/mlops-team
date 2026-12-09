@@ -134,4 +134,5 @@ kind delete cluster --name mlops-team
 - [runbook.md](docs/runbook.md): ką daryti suveikus alert'ui, rollback, permokymas
 - [rollback.md](docs/rollback.md): rollback įrodymas (`/health` prieš ir po, trukmė)
 - [model_card.md](docs/model_card.md): model card ir EU AI Act klasifikacija
+- [cost.md](docs/cost.md): GCP kaštų analizė (`europe-north1`)
 - [report.pdf](docs/report.pdf): ataskaita, sugeneruota iš [report.md](docs/report.md) (su pandoc ir Typst)
