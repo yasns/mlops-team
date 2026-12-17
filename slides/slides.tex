@@ -1,0 +1,397 @@
+\documentclass{VUMIFSlides}
+\usepackage{fontspec}
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{DejaVuSansMono.ttf}[Scale=MatchLowercase]
+\usepackage{graphicx}
+\usepackage{textpos} % logo in frame titles
+\usepackage[lithuanian]{babel}
+\usetikzlibrary{positioning,calc}
+\graphicspath{{../docs/img/}}
+
+\hypersetup{pdftitle={Banko klientų užklausų klasifikavimas}}
+
+\title[Banko užklausų klasifikavimas]{Banko klientų užklausų klasifikavimas}
+\subtitle{Produkcinė DI sistema: nuo duomenų iki stebėsenos}
+\author[Saulė Gylytė, Matas Jasiūnas]{Komanda „Valanda“: Saulė Gylytė, Matas Jasiūnas}
+\institute[VU MIF]{Vilniaus universitetas \\ Matematikos ir informatikos fakultetas \\ Mašininio mokymo operacijų sistemos}
+\date[2026-12-17]{2026 m. gruodžio 17 d.}
+
+\setbeamertemplate{navigation symbols}{}
+\definecolor{ok}{rgb}{0.10,0.50,0.25}
+\definecolor{muted}{gray}{0.45}
+\newcommand{\who}[1]{\framesubtitle{#1}}
+\newcommand{\demo}{\,\colorbox{UBCblue}{\textcolor{white}{\scriptsize\bfseries LIVE}}}
+\newcommand{\cmd}[1]{{\small\texttt{#1}}}
+\newcommand{\hint}[1]{\par\vfill{\footnotesize\color{muted}#1}}
+\renewcommand{\arraystretch}{1.25}
+
+\begin{document}
+
+\begin{frame}
+  \maketitle
+\end{frame}
+
+% ---------------------------------------------------------------- Saulė
+\begin{frame}{Problema}
+  \who{Saulė}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item Bankas gauna laisvo teksto užklausas
+        \item Kiekvieną reikia nukreipti į tinkamą eilę
+        \item Sistema priskiria vieną iš \textbf{77 ketinimų}
+        \item Galutinį sprendimą priima žmogus
+      \end{itemize}
+      \vspace{1em}
+      \centering
+      \cmd{"my card was declined"} \\[0.3em]
+      $\downarrow$ \\[0.3em]
+      \cmd{intent, confidence, model\_version}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \textbf{Kam to reikia}
+      \begin{itemize}
+        \item \textbf{Aptarnavimo komandai}: teisingas nukreipimas
+        \item \textbf{ML / MLOps inžinieriams}: atkuriami run'ai, saugus deploy, greitas rollback
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Reikalavimai: 5 FR, 17 NFR, visi išmatuoti}
+  \who{Saulė}
+  \centering\small
+  \begin{tabular}{llll}
+    \toprule
+    & Reikalavimas & Tikslas & Išmatuota \\
+    \midrule
+    NFR-01 & Tikslumas & accuracy $\geq$ 0.85 & \textbf{0.893} \\
+    NFR-02 & Kokybės vartas & blogas modelis neįdiegiamas & 0.013 $\rightarrow$ sustabdyta \\
+    NFR-03 & Vėlinimas & p95 $\leq$ 200 ms & \textbf{51.8 ms} \\
+    NFR-04 & Pralaidumas & $\geq$ 50 req/s & \textbf{232.9 req/s} \\
+    NFR-06 & Rollback & $\leq$ 2 min & \textbf{27 s} \\
+    NFR-07 & HPA & 2 $\rightarrow$ 4 per $\leq$ 3 min & $\sim$1 min \\
+    NFR-08 & Atkuriamumas & $\Delta$accuracy $\leq$ 0.005 & 0.0000 \\
+    NFR-10 & Trivy & 0 CRITICAL & 0 \\
+    NFR-13 & Alert'ai & firing $\leq$ 2 min & 1 min 47 s \\
+    \bottomrule
+  \end{tabular}
+  \hint{Visa atsekamumo matrica (NFR $\rightarrow$ testas $\rightarrow$ įrodymas): \texttt{docs/requirements.md}}
+\end{frame}
+
+% ---------------------------------------------------------------- Matas
+\begin{frame}{Architektūra}
+  \who{Matas}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+      every node/.style={anchor=center,align=center,font=\scriptsize},
+      box/.style={draw=UBCblue,fill=white,rounded corners=2pt,minimum width=2.1cm,minimum height=0.9cm},
+      check/.style={box,fill=UBCblue!12},
+      arr/.style={-stealth,thick},
+      human/.style={-stealth,thick,dashed,muted},
+      lbl/.style={font=\tiny,fill=white,inner sep=1pt},
+    ]
+    \node[box]   (prep) at (0,0)    {prepare\\(HF banking77)};
+    \node[check] (dc)   at (2.5,0)  {duomenų\\kontraktas};
+    \node[box]   (trn)  at (5,0)    {train +\\evaluate};
+    \node[check] (gate) at (7.5,0)  {vartas\\accuracy $\geq$ 0.85};
+    \node[check] (img)  at (10,0)   {GHCR vaizdas\\+ Trivy};
+    \node[check] (dep)  at (12.5,0) {deploy\\+ E2E testas};
+    \foreach \a/\b in {prep/dc,dc/trn,trn/gate,gate/img,img/dep} \draw[arr] (\a) -- (\b);
+
+    \node[box] (evi)  at (0,-3)    {Evidently\\dreifas};
+    \node[box] (prom) at (3.6,-3)  {Prometheus +\\Grafana, 4 alert'ai};
+    \node[box] (mlf)  at (8,-3)    {MLflow\\registras};
+    \node[box] (api)  at (12.5,-3) {inference API\\HPA 2--4};
+
+    \draw[arr] (trn.south east) -- node[lbl,pos=0.45]{run} (mlf.north west);
+    \draw[arr] (dep.south west) -- node[lbl,pos=0.45]{@champion} (mlf.north east);
+    \draw[arr] (dep) -- node[lbl]{rollout} (api);
+    \draw[arr] (mlf) -- node[lbl]{modelis pod'o starte} (api);
+    \draw[arr] (api.south) -- ++(0,-0.55) -| node[lbl,pos=0.85,right]{/metrics} (prom.south);
+    \draw[arr] (api.south) ++(0,-0.55) -| node[lbl,pos=0.85,right]{log'ai} (evi.south);
+    \coordinate (busbottom) at ($(api.south)+(0,-0.6)$);
+    \draw[human] (prom) -- node[lbl]{alert $\rightarrow$ rollback} (mlf);
+    \draw[human] (evi.north) -- ++(0,-1.15) |- (0,-1.45) -| node[lbl,pos=0.25]{dreifas $\rightarrow$ permokymas} ($(trn.south)+(-0.5,0)$);
+
+    \node[draw=UBCgrey,thick,rounded corners,fit=(prep)(dep),inner sep=6pt,label={[font=\scriptsize,muted]above:GitHub Actions + DVC}] {};
+    \node[draw=UBCgrey,thick,rounded corners,fit=(prom)(api)(busbottom),inner sep=6pt,label={[font=\scriptsize,muted]above:kind klasteris}] {};
+  \end{tikzpicture}}
+  \vspace{0.6em}
+  {\footnotesize Ištisinė rodyklė: automatiškai \quad
+  \textcolor{muted}{Punktyrinė: žmogaus sprendimas} \quad
+  \colorbox{UBCblue!12}{patikrinimas, sustabdantis deploy}}
+\end{frame}
+
+\begin{frame}{Kaštai: ta pati sistema GCP (\texttt{europe-north1})}
+  \who{Matas}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \textbf{Kas keičiasi}
+      \begin{itemize}\small
+        \item kind $\rightarrow$ GKE, 2 $\times$ \texttt{e2-standard-2}
+        \item MLflow: SQLite $\rightarrow$ Cloud SQL + GCS
+        \item DVC remote $\rightarrow$ GCS bucket'as
+        \item port-forward $\rightarrow$ LoadBalancer
+        \item Stebėsena: tas pats Helm chart'as
+      \end{itemize}
+      \vspace{0.5em}
+      {\small Prielaida: 10\,000 užklausų per dieną, 24/7. \\
+      Srautas sumos beveik nekeičia: 2 replikos atlaiko 232 req/s.}
+      \vspace{0.5em}
+
+      {\footnotesize\color{muted} GKE valdymo mokestį padengia nemokamas lygis. \\ Detaliau: \texttt{docs/cost.md}}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small\renewcommand{\arraystretch}{1.1}
+      \begin{tabular}{lr}
+        \toprule
+        Komponentas & €/mėn. \\
+        \midrule
+        GKE mazgai + diskai & 105 \\
+        Cloud SQL (MLflow) & 27 \\
+        Load balancer'is & 19 \\
+        GCS, registras, srautas & $<$ 1 \\
+        \midrule
+        \textbf{Iš viso} & \textbf{$\approx$ 151} \\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.5em}
+
+      \begin{tabular}{lr}
+        \toprule
+        Pigesni variantai & €/mėn. \\
+        \midrule
+        \textbf{1 on-demand + 1 Spot} & \textbf{$\sim$118} \\
+        1 metų CUD & $\sim$115 \\
+        GKE Autopilot & $\sim$97 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+\begin{frame}{Duomenys, modelis ir pipeline'as \demo}
+  \who{Matas}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Duomenys ir modelis}
+      \begin{itemize}\small
+        \item BANKING77, fiksuota revizija, CC BY 4.0
+        \item 9\,993 mokymo / 3\,079 test užklausų
+        \item TF-IDF (1--2-gramos) + LogisticRegression
+        \item Mokosi per kelias sekundes ant CPU
+        \item Accuracy \textbf{0.893}, macro F1 0.893
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{DVC + MLflow}
+      \begin{itemize}\small
+        \item \texttt{prepare $\rightarrow$ train $\rightarrow$ evaluate}
+        \item Duomenų kontraktas yra \texttt{train} etapo dalis
+        \item Prie kiekvieno run'o: git commit, duomenų md5, parametrai
+        \item \cmd{reproduce.py <run\_id>} atkuria seną run'ą: $\Delta$accuracy = 0.0000, 43 s
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \hint{Demo: \texttt{dvc dag}, \texttt{reproduce.py}, MLflow UI}
+\end{frame}
+
+\begin{frame}{Modelio registras \demo}
+  \who{Matas}
+  \begin{itemize}
+    \item Servisas pod'ui startuojant krauna \cmd{models:/banking77@champion}
+    \item Modelis laikomas atskirai nuo Docker vaizdo
+    \item Įdiegti ar atšaukti modelį = perkelti alias'ą + \cmd{rollout restart}
+    \item Vaizdo perkurti nereikia
+  \end{itemize}
+  \vspace{1em}
+  \centering
+  \begin{tikzpicture}[every node/.style={anchor=center,font=\small},
+      v/.style={draw=UBCblue,rounded corners=2pt,minimum width=1.6cm,minimum height=0.7cm}]
+    \node[v] (v1) at (0,0) {v1};
+    \node[v] (v2) at (2.2,0) {v2};
+    \node[v,fill=UBCblue,text=white] (v3) at (4.4,0) {v3};
+    \node[font=\small\bfseries,text=UBCblue] at (4.4,0.75) {@champion};
+    \node[anchor=west,font=\footnotesize,muted] at (5.4,0) {\texttt{promote.py rollback} $\rightarrow$ alias į v2};
+  \end{tikzpicture}
+  \hint{Demo: MLflow UI $\rightarrow$ Models $\rightarrow$ \texttt{banking77}}
+\end{frame}
+
+% ---------------------------------------------------------------- Saulė
+\begin{frame}{CI/CD ir \texttt{/predict} \demo}
+  \who{Saulė}
+  \centering\small
+  \begin{tabular}{lll}
+    \toprule
+    Job'as & Kur & Ką daro \\
+    \midrule
+    \texttt{test} & GitHub & \texttt{ruff}, unit testai \\
+    \texttt{train} & self-hosted & \texttt{dvc repro} su kontraktu, kokybės vartas \\
+    \texttt{release} & GitHub & vaizdas \texttt{sha-<commit>} į GHCR, Trivy \\
+    \texttt{deploy} & self-hosted & \texttt{@champion}, \texttt{rollout restart}, E2E testas \\
+    \bottomrule
+  \end{tabular}
+  \vspace{1.2em}
+
+  \raggedright
+  Blogas pakeitimas turi praeiti \textbf{4 patikrinimus}: \\
+  duomenų kontraktą, kokybės vartą, Trivy ir E2E testą
+  \hint{Demo: \texttt{curl /health}, \texttt{curl /predict}, GitHub Actions}
+\end{frame}
+
+\begin{frame}{Raudonas kokybės vartas}
+  \who{Saulė}
+  \centering
+  \includegraphics[width=0.85\textwidth,trim=0 239 0 0,clip]{gate-red-run.png}
+  \vspace{0.8em}
+
+  \texttt{C = 0.0001} $\rightarrow$ accuracy \textbf{0.013 $<$ 0.85} $\rightarrow$
+  \texttt{train} nukrito, \texttt{release} ir \texttt{deploy} praleisti
+\end{frame}
+
+\begin{frame}{Rollback \demo}
+  \who{Saulė}
+  \begin{enumerate}
+    \item \cmd{promote.py rollback}: \texttt{@champion} $\rightarrow$ ankstesnė versija
+    \item \cmd{kubectl rollout restart deployment/inference}
+    \item \cmd{/health} rodo ankstesnės versijos \texttt{run\_id}
+  \end{enumerate}
+  \vspace{0.5em}
+  \begin{center}
+    {\Large\textbf{27 s}} \quad {\color{muted}(reikalavimas $\leq$ 2 min)}
+  \end{center}
+  \vspace{0.3em}
+  \textbf{Runbook'e}
+  \begin{itemize}\small
+    \item \texttt{rollout undo} vaizdo neatšaukia, vaizdui naudojame \texttt{set image}
+    \item Rollback laikinas: kitas push'as įdiegs tai, kas Git'e, todėl reikia \texttt{git revert}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Stebėsena ir alert'ai}
+  \who{Saulė}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \includegraphics[width=\textwidth]{grafana-dashboard.png}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{Grafana}: vėlinimas, pralaidumas, klaidos, ketinimai, replikos, \texttt{confidence}
+      \vspace{0.8em}
+
+      \textbf{4 alert'ai}
+      \begin{itemize}\small
+        \item \texttt{HighLatencyP95}: p95 $>$ 200 ms
+        \item \texttt{HighErrorRate}: 5xx $>$ 5 \%
+        \item \texttt{NoReadyPods}: nėra ready pod'ų
+        \item \texttt{LowConfidence}: vidurkis $<$ 0.4
+      \end{itemize}
+      \vspace{0.5em}
+      {\small \texttt{replicas=0} $\rightarrow$ FIRING po \textbf{1 min 47 s}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Dreifas \demo}
+  \who{Saulė}
+  \begin{itemize}
+    \item Gamyboje teisingų atsakymų nėra, todėl sekame \texttt{confidence}
+    \item Evidently lygina \texttt{/predict} log'us su etalonu
+    \item Požymiai: teksto ilgis, žodžių skaičius, \texttt{confidence}, ketinimas
+  \end{itemize}
+  \vspace{1em}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    & Etalonas & Ne bankinės užklausos \\
+    \midrule
+    Vidutinis \texttt{confidence} & 0.73 & \textbf{0.11} \\
+    Dreifuoja požymių & & \textbf{4 / 4} \\
+    \bottomrule
+  \end{tabular}
+  \hint{Dreifas permokymo pats nepaleidžia: sprendžia žmogus pagal runbook'ą}
+\end{frame}
+
+\begin{frame}{Mastelis ir saugumas \demo}
+  \who{Saulė}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{HPA + apkrovos testas}
+      \vspace{0.3em}
+
+      \includegraphics[width=\textwidth]{hpa-grafana.png}
+      {\small 2 $\rightarrow$ 4 replikos per $\sim$1 min \\
+      200 užklausų: p95 51.8 ms, 0 klaidų}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Saugumas}
+      \begin{itemize}\small
+        \item Konteineris ne root (UID 1000)
+        \item Trivy: 0 CRITICAL, kitaip deploy sustoja
+        \item MLflow adresas Secret'e, kuriamas per \texttt{kubectl}, Git'e jo nėra
+        \item NetworkPolicy: MLflow pasiekiamas tik iš inference
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- Matas
+\begin{frame}{Governance}
+  \who{Matas}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Model card}: 10 skyrių
+      \vspace{0.3em}
+
+      \textbf{EU AI Act}: \textcolor{ok}{\textbf{minimali rizika}}
+      \begin{itemize}\small
+        \item Nukreipimas nepatenka į III priedo sritis
+        \item Sprendimą dėl kliento priima žmogus
+        \item Taptų pokalbių robotu: 50 str. skaidrumo prievolė
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Rizikos}
+      \begin{itemize}\small
+        \item \textbf{Log'uose visas užklausos tekstas}: gali būti kortelės numeris ar vardas, reikia maskuoti
+        \item \textbf{Klaidingas nukreipimas}: painioja panašius ketinimus (silpniausio F1 0.68)
+        \item \textbf{Šališkumas}: tik anglų kalba, grupių teisingumo patikrinti negalime
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \hint{\texttt{docs/model\_card.md}}
+\end{frame}
+
+\begin{frame}{Išvados ir tolesni darbai}
+  \who{Matas}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Išvados}
+      \begin{itemize}\small
+        \item Visi 17 NFR pagrįsti matavimu ar testu
+        \item Modelis atskirai nuo vaizdo: deploy ir rollback per 27 s
+        \item Blogas pakeitimas sustoja ties vienu iš 4 patikrinimų
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Tolesni darbai}
+      \begin{itemize}\small
+        \item Vienas GKE klasteris ir bendras MLflow vietoj dviejų kind
+        \item Permokymas su žmogaus patvirtinimu (Prefect / Ray)
+        \item Lengvesnis bazinis vaizdas (48 HIGH)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \centering
+  {\Huge\textcolor{UBCblue}{Klausimai?}}
+  \vspace{1.5em}
+
+  \texttt{github.com/yasns/mlops-team}
+\end{frame}
+
+\end{document}
